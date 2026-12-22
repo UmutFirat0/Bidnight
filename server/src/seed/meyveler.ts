@@ -1,0 +1,57 @@
+import { card as c, rel as r, type SeedDeck } from './types.ts';
+
+// Resim yok: emoji kullanılır. Puanlar örnek veridir.
+const m = (name: string, emoji: string, kind: string, season: string, taste: number, health: number) =>
+  c(name, emoji, null, kind, season, taste, health);
+
+export const meyveler: SeedDeck = {
+  slug: 'meyveler',
+  category: 'Yemek & İçecek',
+  name: 'Meyveler',
+  emoji: '🍓',
+  description: 'Mevsimine göre meyve sepetini doldur. Aynı mevsimin meyveleri birbirine yakışır.',
+  imageKind: 'emoji',
+  groupLabel: 'Meyve Türü',
+  factionLabel: 'Mevsim',
+  criteria: ['Lezzet', 'Sağlık'],
+  cards: [
+    m('Elma', '🍎', 'Çekirdekli', 'Sonbahar', 80, 88), m('Armut', '🍐', 'Çekirdekli', 'Sonbahar', 76, 82),
+    m('Ayva', '🍈', 'Çekirdekli', 'Sonbahar', 60, 78), m('Nar', '🔴', 'Çekirdekli', 'Sonbahar', 85, 95),
+    m('Üzüm', '🍇', 'Salkım', 'Sonbahar', 88, 80), m('İncir', '🟣', 'Yumuşak', 'Sonbahar', 84, 85),
+    m('Hurma', '🌴', 'Kuru', 'Kış', 82, 78),
+    m('Portakal', '🍊', 'Narenciye', 'Kış', 88, 92), m('Mandalina', '🍊', 'Narenciye', 'Kış', 90, 90),
+    m('Limon', '🍋', 'Narenciye', 'Kış', 50, 94), m('Greyfurt', '🟠', 'Narenciye', 'Kış', 60, 90),
+    m('Kivi', '🥝', 'Yumuşak', 'Kış', 78, 95),
+    m('Çilek', '🍓', 'Kırmızı Meyve', 'Bahar', 95, 85), m('Kiraz', '🍒', 'Kırmızı Meyve', 'Bahar', 94, 82),
+    m('Vişne', '🍒', 'Kırmızı Meyve', 'Bahar', 78, 85), m('Yeni Dünya', '🟡', 'Çekirdekli', 'Bahar', 80, 75),
+    m('Karpuz', '🍉', 'Dev Meyve', 'Yaz', 96, 70), m('Kavun', '🍈', 'Dev Meyve', 'Yaz', 92, 72),
+    m('Şeftali', '🍑', 'Çekirdekli', 'Yaz', 92, 80), m('Kayısı', '🍑', 'Çekirdekli', 'Yaz', 90, 84),
+    m('Erik', '🟣', 'Çekirdekli', 'Yaz', 78, 80), m('Dut', '🫐', 'Kırmızı Meyve', 'Yaz', 82, 82),
+    m('Böğürtlen', '🫐', 'Kırmızı Meyve', 'Yaz', 78, 88), m('Yaban Mersini', '🫐', 'Kırmızı Meyve', 'Yaz', 82, 96),
+    m('Muz', '🍌', 'Tropikal', 'Tropik', 90, 80), m('Ananas', '🍍', 'Tropikal', 'Tropik', 90, 78),
+    m('Mango', '🥭', 'Tropikal', 'Tropik', 95, 80), m('Avokado', '🥑', 'Tropikal', 'Tropik', 70, 98),
+    m('Hindistan Cevizi', '🥥', 'Tropikal', 'Tropik', 75, 72),
+  ],
+  relations: [
+    r('faction', 'Yaz', 'Yaz', 'synergy', 3, 'Yaz Sepeti', 'Güneşin tadı bir arada.'),
+    r('faction', 'Kış', 'Kış', 'synergy', 3, 'C Vitamini Deposu', 'Kış günü bağışıklık kalkanı.'),
+    r('faction', 'Sonbahar', 'Sonbahar', 'synergy', 3, 'Bağ Bozumu', 'Hasat zamanının lezzetleri.'),
+    r('faction', 'Bahar', 'Bahar', 'synergy', 3, 'Bahar Tazeliği', 'İlk meyvelerin sevinci.'),
+    r('faction', 'Tropik', 'Tropik', 'synergy', 3, 'Tropik Ada', 'Uzak diyarların tatları.'),
+    r('faction', 'Yaz', 'Kış', 'conflict', 2, 'Mevsim Çatışması', 'Aynı sepette yaz ile kış olmaz.'),
+    r('group', 'Narenciye', 'Narenciye', 'synergy', 3, 'Narenciye Bahçesi', 'Turunçgiller birbirini tamamlar.'),
+    r('group', 'Tropikal', 'Tropikal', 'synergy', 2, 'Smoothie Hazır', 'Tropik meyveler blender’da buluşur.'),
+    r('group', 'Kırmızı Meyve', 'Kırmızı Meyve', 'synergy', 3, 'Orman Meyveleri', 'Küçük, tatlı ve antioksidan dolu.'),
+    r('group', 'Dev Meyve', 'Dev Meyve', 'conflict', 3, 'Çok Ağır Sepet', 'İki dev meyve taşımak zor.'),
+    r('card', 'Karpuz', 'Kavun', 'synergy', 4, 'Yaz Klasiği', 'Yaz sofrasının ikilisi.'),
+    r('card', 'Çilek', 'Muz', 'synergy', 4, 'Smoothie İkilisi', 'Çilekli muzlu klasik içecek.'),
+    r('card', 'Avokado', 'Muz', 'synergy', 3, 'Krem Smoothie', 'Pürüzsüz ve doyurucu.'),
+    r('card', 'Elma', 'Armut', 'synergy', 3, 'Komşu Ağaçlar', 'Aynı bahçenin iki meyvesi.'),
+    r('card', 'Portakal', 'Nar', 'synergy', 3, 'Taze Sıkım', 'Kışın en güzel suyu.'),
+    r('card', 'Limon', 'Greyfurt', 'conflict', 3, 'Ekşi Ekşiye', 'İki ekşi meyve dişleri kamaştırır.'),
+    r('card', 'Muz', 'Elma', 'conflict', 2, 'Etilen Dedikodusu', 'Muz yanındakileri çabuk olgunlaştırır.'),
+    r('card', 'Ananas', 'Kivi', 'conflict', 2, 'Dili Yakan Enzim', 'İkisi de ağızda yanma yapar.'),
+    r('card', 'Mango', 'Hindistan Cevizi', 'synergy', 3, 'Tropik Tatlı', 'Tayland usulü tatlıların yıldızı.'),
+    r('card', 'Üzüm', 'İncir', 'synergy', 2, 'Ege Sofrası', 'Bağ ve bahçe bir arada.'),
+  ],
+};

@@ -1,0 +1,55 @@
+import { card as c, rel as r, type SeedDeck } from './types.ts';
+
+// Resim yok: emoji kullanılır. Puanlar örnek veridir.
+const f = (name: string, emoji: string, kind: string, origin: string, taste: number, filling: number) =>
+  c(name, emoji, null, kind, origin, taste, filling);
+
+export const fastfood: SeedDeck = {
+  slug: 'fast-food',
+  category: 'Yemek & İçecek',
+  name: 'Fast Food',
+  emoji: '🍔',
+  description: 'Burgerden dürüme hızlı menünü kur. Doğru menü bonus, yağ üstüne yağ ceza getirir.',
+  imageKind: 'emoji',
+  groupLabel: 'Tür',
+  factionLabel: 'Köken',
+  criteria: ['Lezzet', 'Doyuruculuk'],
+  cards: [
+    f('Hamburger', '🍔', 'Burger', 'ABD', 88, 80), f('Cheeseburger', '🍔', 'Burger', 'ABD', 90, 82),
+    f('Tavuk Burger', '🍔', 'Burger', 'ABD', 82, 75), f('Hot Dog', '🌭', 'Sandviç', 'ABD', 78, 65),
+    f('Club Sandviç', '🥪', 'Sandviç', 'İngiltere', 80, 70), f('Tost', '🥪', 'Sandviç', 'Türkiye', 82, 65),
+    f('Döner Dürüm', '🌯', 'Dürüm', 'Türkiye', 92, 85), f('Tavuk Dürüm', '🌯', 'Dürüm', 'Türkiye', 85, 78),
+    f('Burrito', '🌯', 'Dürüm', 'Meksika', 86, 88), f('Tacos', '🌮', 'Dürüm', 'Meksika', 88, 65),
+    f('Nachos', '🧀', 'Atıştırmalık', 'Meksika', 80, 50), f('Pizza Dilimi', '🍕', 'Pizza', 'İtalya', 90, 70),
+    f('Margherita Pizza', '🍕', 'Pizza', 'İtalya', 88, 80), f('Pepperoni Pizza', '🍕', 'Pizza', 'İtalya', 92, 82),
+    f('Patates Kızartması', '🍟', 'Kızartma', 'ABD', 92, 55), f('Soğan Halkası', '🧅', 'Kızartma', 'ABD', 78, 45),
+    f('Tavuk Nugget', '🍗', 'Kızartma', 'ABD', 84, 55), f('Tavuk Kanat', '🍗', 'Kızartma', 'ABD', 90, 60),
+    f('Kumpir', '🥔', 'Ana Öğün', 'Türkiye', 90, 92), f('Lahmacun Dürüm', '🌯', 'Dürüm', 'Türkiye', 86, 70),
+    f('Köfte Ekmek', '🥖', 'Sandviç', 'Türkiye', 88, 78), f('Balık Ekmek', '🐟', 'Sandviç', 'Türkiye', 80, 65),
+    f('Suşi Menü', '🍣', 'Ana Öğün', 'Japonya', 86, 55), f('Ramen', '🍜', 'Ana Öğün', 'Japonya', 90, 82),
+    f('Kola', '🥤', 'İçecek', 'ABD', 80, 15), f('Ayran', '🥛', 'İçecek', 'Türkiye', 78, 25),
+    f('Milkshake', '🥤', 'İçecek', 'ABD', 90, 50), f('Sundae', '🍨', 'Tatlı', 'ABD', 86, 40),
+    f('Donut', '🍩', 'Tatlı', 'ABD', 80, 45),
+  ],
+  relations: [
+    r('faction', 'Meksika', 'Meksika', 'synergy', 3, 'Meksika Gecesi', 'Acı, mısır ve peynir ziyafeti.'),
+    r('faction', 'Türkiye', 'Türkiye', 'synergy', 2, 'Sokak Lezzetleri', 'Anadolu’nun sokak sofrası.'),
+    r('faction', 'ABD', 'ABD', 'synergy', 2, 'Amerikan Menüsü', 'Büyük boy, bol soslu.'),
+    r('faction', 'İtalya', 'İtalya', 'synergy', 2, 'Pizza Partisi', 'Dilim dilim mutluluk.'),
+    r('group', 'Kızartma', 'Kızartma', 'conflict', 3, 'Yağ Üstüne Yağ', 'Üç kızartma midede ağırlık yapar.'),
+    r('group', 'Burger', 'Burger', 'conflict', 2, 'Çift Burger Mi?', 'Aynı menüde iki burger abartı.'),
+    r('group', 'Burger', 'Kızartma', 'synergy', 3, 'Burger Menü', 'Burgerin yanına kızartma.'),
+    r('group', 'Dürüm', 'İçecek', 'synergy', 2, 'Hızlı Öğle Arası', 'Dürüm yanında içecek ister.'),
+    r('card', 'Hamburger', 'Patates Kızartması', 'synergy', 4, 'Klasik Menü', 'Burger ve patates ayrılmaz.'),
+    r('card', 'Hot Dog', 'Soğan Halkası', 'synergy', 2, 'Stadyum Menüsü', 'Maç günü klasiği.'),
+    r('card', 'Pizza Dilimi', 'Kola', 'synergy', 4, 'Pizza ve Kola', 'Hızlı akşam yemeği.'),
+    r('card', 'Döner Dürüm', 'Ayran', 'synergy', 5, 'Dönerin Dostu', 'Döner ile ayran vazgeçilmez.'),
+    r('card', 'Tost', 'Ayran', 'synergy', 3, 'Okul Çıkışı', 'Tostun yanına ayran.'),
+    r('card', 'Tavuk Kanat', 'Patates Kızartması', 'synergy', 3, 'Kanat Tabağı', 'Soslu kanat ve patates.'),
+    r('card', 'Burrito', 'Tacos', 'conflict', 2, 'İkisi de Tortilla', 'Aynı hamur, aynı tat.'),
+    r('card', 'Suşi Menü', 'Kola', 'conflict', 3, 'Garip Eşleşme', 'Suşinin yanına kola olmaz.'),
+    r('card', 'Milkshake', 'Sundae', 'conflict', 2, 'Çifte Dondurma', 'İkisi de dondurmalı.'),
+    r('card', 'Kumpir', 'Patates Kızartması', 'conflict', 3, 'İki Patates', 'Biri fazla.'),
+    r('card', 'Köfte Ekmek', 'Ayran', 'synergy', 3, 'Köfteci Menüsü', 'Izgara köfte ve ayran.'),
+  ],
+};

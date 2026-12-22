@@ -1,0 +1,388 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource/press-start-2p';
+@import '@fontsource/vt323';
+@import '@fontsource/cinzel/600.css';
+@import '@fontsource/cinzel/800.css';
+@import '@fontsource/cormorant-sc/600.css';
+@import '@fontsource/cormorant-sc/700.css';
+@import '@fontsource/special-elite';
+@import '@fontsource/bebas-neue';
+
+/* ===== Tema belirteçleri (renkler themes.ts'ten JS ile gelir) ===== */
+:root {
+  --radius: 14px;
+  --bw: 1px;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  --btn-shadow: none;
+  --font-head: 'Inter Variable', system-ui, sans-serif;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --head-weight: 800;
+  --head-transform: none;
+  --head-spacing: -0.01em;
+  --base-size: 16px;
+  --h1: 2.1rem;
+  --h2: 1.45rem;
+  --h3: 1.1rem;
+  --clip: none;
+  --bg-image: radial-gradient(1200px 500px at 10% -10%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%);
+  --bg-size: auto;
+}
+[data-theme='minecraft'] {
+  --radius: 0px;
+  --bw: 4px;
+  --shadow: 6px 6px 0 rgba(0, 0, 0, 0.55);
+  --btn-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.35), inset 4px 4px 0 rgba(255, 255, 255, 0.28);
+  --font-head: 'Press Start 2P', monospace;
+  --font-body: 'VT323', monospace;
+  --head-weight: 400;
+  --head-spacing: 0;
+  --base-size: 22px;
+  --h1: 1.35rem;
+  --h2: 1rem;
+  --h3: 0.8rem;
+  --bg-image: linear-gradient(45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.035) 75%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.035) 75%);
+  --bg-size: 40px 40px;
+}
+[data-theme='dark-souls'] {
+  --radius: 2px;
+  --bw: 1px;
+  --shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 14px 34px rgba(0, 0, 0, 0.5);
+  --font-head: 'Cormorant SC', Georgia, serif;
+  --head-weight: 700;
+  --head-spacing: 0.05em;
+  --base-size: 17px;
+  --h1: 2.6rem;
+  --h2: 1.85rem;
+  --h3: 1.4rem;
+  --bg-image: radial-gradient(ellipse 900px 420px at 50% -8%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 70%),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.32) 100%);
+}
+[data-theme='god-of-war'] {
+  --radius: 0px;
+  --bw: 2px;
+  --shadow: 6px 6px 0 rgba(0, 0, 0, 0.4);
+  --font-head: 'Cinzel', serif;
+  --head-weight: 800;
+  --head-transform: uppercase;
+  --head-spacing: 0.1em;
+  --base-size: 17px;
+  --h1: 1.9rem;
+  --h2: 1.3rem;
+  --h3: 1.05rem;
+  --clip: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  --bg-image: linear-gradient(135deg, color-mix(in srgb, var(--primary) 14%, transparent) 0%, transparent 38%),
+    repeating-linear-gradient(135deg, rgba(128, 128, 128, 0.05) 0 2px, transparent 2px 22px);
+}
+[data-theme='the-last-of-us'] {
+  --radius: 3px;
+  --bw: 2px;
+  --shadow: 3px 5px 0 rgba(0, 0, 0, 0.32);
+  --font-head: 'Special Elite', 'Courier New', monospace;
+  --head-weight: 400;
+  --head-transform: uppercase;
+  --head-spacing: 0.04em;
+  --base-size: 17px;
+  --h1: 1.9rem;
+  --h2: 1.35rem;
+  --h3: 1.05rem;
+  --bg-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.3) 100%);
+  --bg-size: 160px 160px, auto;
+}
+[data-theme='gta-6'] {
+  --radius: 14px;
+  --bw: 2px;
+  --shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 35%, transparent), 0 0 26px color-mix(in srgb, var(--primary) 22%, transparent), 0 12px 28px rgba(0, 0, 0, 0.35);
+  --font-head: 'Bebas Neue', Impact, sans-serif;
+  --head-weight: 400;
+  --head-transform: uppercase;
+  --head-spacing: 0.06em;
+  --base-size: 17px;
+  --h1: 3rem;
+  --h2: 2.1rem;
+  --h3: 1.5rem;
+  --bg-image: radial-gradient(900px 420px at 50% -10%, color-mix(in srgb, var(--primary) 30%, transparent), transparent 70%),
+    linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--accent) 24%, transparent) 100%);
+}
+
+/* ===== Genel ===== */
+* { box-sizing: border-box; }
+html { font-size: var(--base-size); }
+body {
+  margin: 0; color: var(--text); background-color: var(--bg); background-image: var(--bg-image); background-size: var(--bg-size);
+  background-attachment: fixed; font-family: var(--font-body); line-height: 1.5; min-height: 100vh;
+}
+h1, h2, h3, h4 { font-family: var(--font-head); font-weight: var(--head-weight); text-transform: var(--head-transform); letter-spacing: var(--head-spacing); line-height: 1.25; margin: 0 0 0.6rem; }
+h1 { font-size: var(--h1); } h2 { font-size: var(--h2); } h3 { font-size: var(--h3); }
+p { margin: 0 0 0.8rem; }
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.center { text-align: center; }
+.row { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+.row.between { justify-content: space-between; }
+.stack { display: grid; gap: 1rem; }
+.grid { display: grid; gap: 1rem; }
+.grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid.auto { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+@media (max-width: 900px) { .grid.cols-3, .grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .grid.cols-2, .grid.cols-3, .grid.cols-4 { grid-template-columns: 1fr; } }
+.container { width: min(1180px, 100% - 2rem); margin: 0 auto; padding: 1.4rem 0 3rem; }
+
+.panel {
+  background: var(--surface); border: var(--bw) solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 1.1rem; clip-path: var(--clip);
+}
+.panel.flat { box-shadow: none; }
+.panel.glow { border-color: var(--primary); }
+
+/* ===== Düğmeler ===== */
+.btn {
+  font-family: var(--font-head); font-weight: var(--head-weight); text-transform: var(--head-transform); letter-spacing: var(--head-spacing);
+  font-size: 0.9rem; cursor: pointer; border: var(--bw) solid var(--border); background: var(--surface2); color: var(--text);
+  border-radius: var(--radius); padding: 0.6rem 1.05rem; box-shadow: var(--btn-shadow); clip-path: var(--clip);
+  transition: transform 0.12s, filter 0.12s; display: inline-flex; align-items: center; gap: 0.45rem; justify-content: center;
+}
+[data-theme='minecraft'] .btn { font-size: 0.62rem; padding: 0.8rem 1rem; }
+.btn:hover:not(:disabled) { filter: brightness(1.12); transform: translateY(-1px); text-decoration: none; }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.btn.ghost { background: transparent; }
+.btn.danger { background: var(--bad); color: var(--on-bad); border-color: var(--bad); }
+.btn.big { font-size: 1.05rem; padding: 0.85rem 1.6rem; }
+.btn.small { font-size: 0.75rem; padding: 0.35rem 0.7rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+kbd {
+  font-family: var(--font-body); background: var(--surface2); border: 1px solid var(--border); border-bottom-width: 3px;
+  border-radius: 6px; padding: 0 0.4rem; font-size: 0.8rem; color: var(--text);
+}
+
+/* ===== Form ===== */
+label.field { display: grid; gap: 0.3rem; font-weight: 600; font-size: 0.9rem; }
+label.field .badge { justify-self: start; }
+input[type='text'], input[type='password'], input[type='number'], select, textarea {
+  font: inherit; color: var(--text); background: var(--surface2); border: var(--bw) solid var(--border); border-radius: var(--radius);
+  padding: 0.6rem 0.75rem; width: 100%;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.75rem; padding: 0.15rem 0.55rem; border-radius: 999px;
+  background: var(--surface2); border: 1px solid var(--border); color: var(--muted); font-weight: 600;
+}
+[data-theme='minecraft'] .badge, [data-theme='dark-souls'] .badge, [data-theme='god-of-war'] .badge { border-radius: 0; }
+.badge.good { color: var(--good); border-color: var(--good); }
+.badge.bad { color: var(--bad); border-color: var(--bad); }
+.badge.accent { color: var(--accent); border-color: var(--accent); }
+.error { color: var(--bad); font-weight: 600; }
+.notice { padding: 0.7rem 0.9rem; border: 1px dashed var(--border); border-radius: var(--radius); color: var(--muted); }
+
+/* ===== Gezinme ===== */
+.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: var(--bw) solid var(--border); }
+.nav-inner { width: min(1180px, 100% - 2rem); margin: 0 auto; display: flex; align-items: center; gap: 1rem; padding: 0.6rem 0; flex-wrap: wrap; }
+.brand { font-family: var(--font-head); font-weight: var(--head-weight); font-size: 1.1rem; color: var(--text); letter-spacing: var(--head-spacing); text-transform: var(--head-transform); display: flex; align-items: center; gap: 0.5rem; }
+[data-theme='minecraft'] .brand { font-size: 0.75rem; }
+.brand:hover { text-decoration: none; }
+.nav-links { display: flex; gap: 0.2rem; flex-wrap: wrap; flex: 1; }
+.nav-links a { color: var(--muted); padding: 0.4rem 0.7rem; border-radius: var(--radius); font-weight: 600; font-size: 0.92rem; }
+[data-theme='minecraft'] .nav-links a { font-size: 0.95rem; }
+.nav-links a:hover { color: var(--text); text-decoration: none; background: var(--surface); }
+.nav-links a.active { color: var(--on-primary); background: var(--primary); }
+
+/* ===== Ana sayfa ===== */
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; align-items: center; padding: 1rem 0 1.5rem; }
+@media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+.hero h1 { font-size: calc(var(--h1) * 1.25); }
+.hero .lead { font-size: 1.1rem; color: var(--muted); max-width: 52ch; }
+.hero-art { display: grid; place-items: center; min-height: 220px; font-size: 5.5rem; position: relative; }
+.hero-art .float { animation: float 4s ease-in-out infinite; display: inline-block; }
+.hero-art .float:nth-child(2) { animation-delay: -1.3s; }
+.hero-art .float:nth-child(3) { animation-delay: -2.6s; }
+.coin-row { display: flex; gap: 1.2rem; }
+.deck-tile { cursor: pointer; display: grid; gap: 0.4rem; text-align: left; color: inherit; width: 100%; font: inherit; transition: transform 0.15s, border-color 0.15s; }
+.deck-tile:hover { transform: translateY(-3px); border-color: var(--primary); }
+.deck-tile .emoji { font-size: 2.3rem; }
+.deck-tile.selected { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 40%, transparent); }
+.progress { height: 10px; background: var(--surface2); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+[data-theme='minecraft'] .progress, [data-theme='dark-souls'] .progress, [data-theme='god-of-war'] .progress { border-radius: 0; }
+.progress > span { display: block; height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.6s; }
+
+/* ===== Kart görünümü ===== */
+.tcard { display: grid; gap: 0.5rem; background: var(--surface); border: var(--bw) solid var(--border); border-radius: var(--radius); padding: 0.7rem; box-shadow: var(--shadow); clip-path: var(--clip); }
+.tcard.large { padding: 1rem; gap: 0.7rem; width: 100%; }
+.tcard .art { aspect-ratio: 16 / 9; background: var(--surface2); border-radius: var(--radius); overflow: hidden; display: grid; place-items: center; border: 1px solid var(--border); position: relative; }
+.tcard .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tcard .art img.contain { object-fit: contain; }
+.tcard .art .emoji-art { font-size: 3.6rem; }
+.tcard.large .art { aspect-ratio: 21 / 8; }
+.tcard.large .art .emoji-art { font-size: 3.8rem; }
+.tcard .name { font-family: var(--font-head); font-weight: var(--head-weight); text-transform: var(--head-transform); letter-spacing: var(--head-spacing); font-size: 1.05rem; }
+[data-theme='minecraft'] .tcard .name { font-size: 0.7rem; line-height: 1.5; }
+.tcard .tags { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+.bar { display: grid; grid-template-columns: 7.5rem 1fr 2rem; gap: 0.5rem; align-items: center; font-size: 0.82rem; }
+.bar .track { height: 9px; background: var(--surface2); border: 1px solid var(--border); border-radius: 99px; overflow: hidden; }
+.bar .track > span { display: block; height: 100%; background: var(--primary); }
+.bar.dim .track > span { background: var(--muted); }
+.bar.dim { opacity: 0.75; }
+.hidden-scores { text-align: center; color: var(--muted); border: 1px dashed var(--border); border-radius: var(--radius); padding: 0.5rem; font-size: 0.9rem; }
+.card-enter { animation: cardIn 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.mini { display: grid; grid-template-columns: 38px 1fr auto; gap: 0.5rem; align-items: center; padding: 0.3rem 0.45rem; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.85rem; min-height: 46px; }
+.mini .ico { width: 38px; height: 28px; border-radius: 4px; overflow: hidden; display: grid; place-items: center; font-size: 1.25rem; background: var(--surface); }
+.mini .ico img { width: 100%; height: 100%; object-fit: cover; }
+.mini .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.mini.empty { opacity: 0.45; border-style: dashed; grid-template-columns: 1fr; text-align: center; color: var(--muted); }
+.mini.new { animation: pop 0.5s ease; border-color: var(--primary); }
+.price-tag { font-weight: 800; color: var(--accent); white-space: nowrap; }
+
+/* ===== Açık artırma ===== */
+.auction-top { display: flex; align-items: center; gap: 0.8rem; justify-content: space-between; flex-wrap: wrap; margin-bottom: 1rem; }
+.auction-grid { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 1rem; align-items: start; }
+@media (max-width: 1000px) { .auction-grid { grid-template-columns: 1fr; } .auction-grid .stage { order: -1; } }
+.player-panel { display: grid; gap: 0.6rem; transition: box-shadow 0.25s, border-color 0.25s; }
+.player-panel.active { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 45%, transparent), var(--shadow); }
+.player-panel .who { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.budget { display: grid; gap: 0.25rem; }
+.budget .money { font-family: var(--font-head); font-weight: var(--head-weight); font-size: 1.6rem; color: var(--accent); }
+[data-theme='minecraft'] .budget .money { font-size: 1.1rem; }
+.budget .money.low { color: var(--bad); }
+.budget.bump .money { animation: bump 0.45s; }
+.stage { display: grid; gap: 0.7rem; }
+.bid-board { text-align: center; display: grid; gap: 0.2rem; padding: 0.6rem 1rem; }
+.bid-board .amount { font-family: var(--font-head); font-weight: var(--head-weight); font-size: 2.4rem; color: var(--accent); line-height: 1; }
+[data-theme='minecraft'] .bid-board .amount { font-size: 1.7rem; }
+.bid-board .amount.bump { animation: bump 0.4s; }
+.controls { display: grid; gap: 0.55rem; padding: 0.8rem 1rem; }
+.stepper { display: grid; grid-template-columns: auto 1fr auto; gap: 0.6rem; align-items: center; }
+.stepper .value { text-align: center; font-family: var(--font-head); font-weight: var(--head-weight); font-size: 1.7rem; color: var(--text); }
+.stepper .btn { font-size: 1.5rem; padding: 0.3rem 1rem; }
+.action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.status-line { text-align: center; min-height: 1.6rem; font-weight: 700; }
+.thinking::after { content: ''; display: inline-block; width: 1.2em; text-align: left; animation: dots 1.2s steps(4) infinite; }
+.stamp-wrap { position: fixed; inset: 0; display: grid; place-items: center; z-index: 50; pointer-events: none; background: rgba(0, 0, 0, 0.45); animation: fade 0.2s; }
+.stamp {
+  font-family: var(--font-head); font-weight: var(--head-weight); text-transform: var(--head-transform); text-align: center;
+  background: var(--surface); border: calc(var(--bw) + 3px) solid var(--primary); color: var(--text); padding: 1.2rem 2rem;
+  border-radius: var(--radius); transform: rotate(-4deg); animation: stampIn 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.4); box-shadow: var(--shadow);
+}
+.stamp .big { font-size: 2rem; color: var(--primary); display: block; }
+[data-theme='minecraft'] .stamp .big { font-size: 1.2rem; }
+.stamp .sub { font-size: 1rem; color: var(--text); display: block; margin-top: 0.4rem; }
+.hint-keys { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; font-size: 0.85rem; color: var(--muted); }
+
+/* ===== Sonuç ===== */
+.result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+@media (max-width: 860px) { .result-grid { grid-template-columns: 1fr; } }
+.line { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; padding: 0.35rem 0; border-bottom: 1px dashed var(--border); align-items: center; }
+.line .pts { font-weight: 800; white-space: nowrap; }
+.line .pts.plus { color: var(--good); }
+.line .pts.minus { color: var(--bad); }
+.fx { padding: 0.55rem 0.7rem; border-radius: var(--radius); margin: 0.35rem 0; border: 1px solid var(--border); background: var(--surface2); }
+.fx.synergy { border-color: var(--good); animation: fxGood 0.8s ease; }
+.fx.conflict { border-color: var(--bad); animation: shake 0.6s ease; }
+.fx .t { font-weight: 800; }
+.total { font-family: var(--font-head); font-weight: var(--head-weight); font-size: 2.4rem; color: var(--accent); text-align: center; }
+[data-theme='minecraft'] .total { font-size: 1.5rem; }
+.winner-banner { text-align: center; font-family: var(--font-head); font-weight: var(--head-weight); text-transform: var(--head-transform); font-size: 1.6rem; animation: pop 0.6s; }
+[data-theme='minecraft'] .winner-banner { font-size: 1rem; line-height: 1.6; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 40; }
+.confetti i { position: absolute; top: -20px; width: 10px; height: 16px; opacity: 0.9; animation: fall linear forwards; }
+.pick { cursor: pointer; border: 2px solid transparent; }
+.pick.on { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 40%, transparent); }
+
+/* ===== Keşif defteri ===== */
+.disc { min-height: 120px; display: grid; gap: 0.3rem; align-content: start; }
+.disc.locked { border-style: dashed; color: var(--muted); text-align: center; align-content: center; }
+.disc.locked .q { font-size: 2.2rem; font-family: var(--font-head); }
+.disc.is-new { animation: pop 0.7s; box-shadow: 0 0 0 3px var(--accent); }
+
+/* ===== Tablolar ve yönetim ===== */
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.5rem 0.55rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+th { color: var(--muted); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.table-wrap { overflow-x: auto; }
+.tabs { display: flex; gap: 0.3rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.tabs button { font: inherit; font-weight: 700; cursor: pointer; padding: 0.5rem 0.9rem; border: var(--bw) solid var(--border); background: var(--surface); color: var(--muted); border-radius: var(--radius); }
+.tabs button.on { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.stat { text-align: center; }
+.stat .n { font-family: var(--font-head); font-weight: var(--head-weight); font-size: 1.9rem; color: var(--accent); }
+[data-theme='minecraft'] .stat .n { font-size: 1.2rem; }
+.hbar { display: grid; grid-template-columns: 11rem 1fr 2.5rem; gap: 0.6rem; align-items: center; margin: 0.35rem 0; font-size: 0.9rem; }
+.hbar .track { height: 14px; background: var(--surface2); border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
+.hbar .track span { display: block; height: 100%; background: var(--primary); }
+.modal-back { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); display: grid; place-items: center; z-index: 60; padding: 1rem; }
+.modal { width: min(560px, 100%); max-height: 92vh; overflow: auto; }
+.seg { justify-self: start; display: inline-flex; border: var(--bw) solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.seg button { font: inherit; font-weight: 700; padding: 0.5rem 0.9rem; background: var(--surface2); color: var(--muted); border: 0; cursor: pointer; }
+.seg button.on { background: var(--primary); color: var(--on-primary); }
+.opt { cursor: pointer; display: grid; gap: 0.2rem; text-align: left; font: inherit; color: inherit; width: 100%; background: var(--surface2); border: var(--bw) solid var(--border); border-radius: var(--radius); padding: 0.7rem 0.85rem; }
+.opt.on { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 40%, transparent); }
+.palette-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.swatch { cursor: pointer; border: 3px solid transparent; border-radius: 12px; padding: 0.35rem; background: var(--surface2); font: inherit; color: var(--text); display: grid; gap: 0.3rem; justify-items: center; font-size: 0.8rem; }
+.swatch.on { border-color: var(--primary); }
+.swatch .dots { display: flex; }
+.swatch .dots i { width: 22px; height: 22px; display: block; border: 1px solid rgba(255,255,255,.25); margin-left: -4px; border-radius: 50%; }
+.swatch .dots i:first-child { margin-left: 0; }
+.spinner { width: 34px; height: 34px; border: 4px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 2rem auto; }
+.footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 1.5rem 0 2rem; }
+
+/* ===== Animasyonlar ===== */
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-14px) rotate(3deg); } }
+@keyframes cardIn { from { transform: rotateY(-90deg) scale(0.85); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes pop { 0% { transform: scale(0.85); opacity: 0; } 60% { transform: scale(1.06); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
+@keyframes stampIn { 0% { transform: scale(2.4) rotate(-14deg); opacity: 0; } 70% { transform: scale(0.95) rotate(-4deg); opacity: 1; } 100% { transform: scale(1) rotate(-4deg); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+@keyframes fxGood { 0% { transform: scale(0.9); box-shadow: 0 0 0 0 var(--good); } 60% { transform: scale(1.03); box-shadow: 0 0 0 14px transparent; } 100% { transform: scale(1); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
+@keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+
+/* Piksel yazı tipi geniş olduğu için oyuncu panelini sığdır */
+.player-panel .who { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem; }
+.player-panel .who h3 { overflow-wrap: anywhere; }
+[data-theme='minecraft'] .player-panel .who h3 { font-size: 0.7rem; line-height: 1.5; }
+[data-theme='minecraft'] .player-panel .who .badge { font-size: 0.5rem; }
+[data-theme='minecraft'] .player-panel .money { font-size: 1.2rem; }
+[data-theme='minecraft'] .tcard h2, [data-theme='minecraft'] .tcard h3 { font-size: 0.85rem; line-height: 1.5; }
+
+/* ===== Temaya özel ince ayarlar ===== */
+[data-theme='gta-6'] .btn { font-size: 1.15rem; padding: 0.5rem 1.1rem; }
+[data-theme='gta-6'] .brand { font-size: 1.7rem; }
+[data-theme='gta-6'] .tcard .name { font-size: 1.6rem; }
+[data-theme='gta-6'] .bid-board .amount { font-size: 3.6rem; }
+[data-theme='gta-6'] .budget .money { font-size: 2.4rem; }
+[data-theme='gta-6'] .total { font-size: 4rem; }
+[data-theme='dark-souls'] .btn { font-size: 1.05rem; padding: 0.5rem 1.1rem; }
+[data-theme='dark-souls'] .brand { font-size: 1.6rem; }
+[data-theme='dark-souls'] .tcard .name { font-size: 1.4rem; }
+[data-theme='dark-souls'] .bid-board .amount { font-size: 3rem; }
+[data-theme='dark-souls'] .total { font-size: 3.2rem; }
+[data-theme='the-last-of-us'] .btn { font-size: 0.85rem; }
+[data-theme='god-of-war'] .btn { font-size: 0.85rem; }
+
+/* ===== Telefon düzeni: alt sekme çubuğu, sıkı boşluklar, klavye ipuçları gizli ===== */
+.nav-links .ico { display: none; }
+@media (max-width: 700px) {
+  .nav { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .nav-inner { flex-wrap: nowrap; justify-content: space-between; padding: 0.45rem 0; }
+  .nav-inner > .row { gap: 0.35rem; flex-wrap: nowrap; }
+  .nav-inner .badge { max-width: 6.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav-links {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; flex: none; flex-wrap: nowrap; justify-content: space-around;
+    gap: 0; padding: 0.3rem 0.2rem calc(0.3rem + env(safe-area-inset-bottom));
+    background: var(--surface); border-top: var(--bw) solid var(--border); overflow-x: auto;
+  }
+  .nav-links a { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; flex: 1; min-width: 3.6rem; padding: 0.3rem 0.2rem; font-size: 0.72rem; white-space: nowrap; }
+  .nav-links .ico { display: block; font-size: 1.25rem; line-height: 1; }
+  body { padding-bottom: 4.6rem; }
+  .hint-keys, kbd { display: none; }
+  .container { width: min(1180px, 100% - 1.2rem); }
+  h1 { font-size: 1.7rem; }
+}

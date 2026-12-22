@@ -1,0 +1,56 @@
+import { card as c, rel as r, type SeedDeck } from './types.ts';
+
+// Resim yok: emoji kullanılır. Puanlar örnek veridir.
+const t = (name: string, emoji: string, kind: string, cuisine: string, taste: number, nostalgia: number) =>
+  c(name, emoji, null, kind, cuisine, taste, nostalgia);
+
+export const tatlilar: SeedDeck = {
+  slug: 'tatlilar',
+  category: 'Yemek & İçecek',
+  name: 'Tatlılar',
+  emoji: '🍰',
+  description: 'Şerbetlisinden dondurmasına tatlı menünü kur. Fazla şerbet ağırlık yapar, doğru ikili mutlu eder.',
+  imageKind: 'emoji',
+  groupLabel: 'Tatlı Türü',
+  factionLabel: 'Mutfak',
+  criteria: ['Lezzet', 'Nostalji'],
+  cards: [
+    t('Baklava', '🍯', 'Şerbetli', 'Türk', 97, 85), t('Künefe', '🧀', 'Şerbetli', 'Türk', 95, 75),
+    t('Revani', '🍰', 'Şerbetli', 'Türk', 82, 85), t('Şekerpare', '🍪', 'Şerbetli', 'Türk', 80, 88),
+    t('Tulumba', '🥨', 'Şerbetli', 'Türk', 82, 90), t('Lokma', '🍩', 'Şerbetli', 'Türk', 84, 92),
+    t('Kadayıf', '🥮', 'Şerbetli', 'Türk', 85, 70), t('Ekmek Kadayıfı', '🍞', 'Şerbetli', 'Türk', 88, 75),
+    t('Sütlaç', '🍮', 'Sütlü', 'Türk', 86, 95), t('Kazandibi', '🍮', 'Sütlü', 'Türk', 87, 90),
+    t('Muhallebi', '🥛', 'Sütlü', 'Türk', 74, 94), t('Tavuk Göğsü', '🥣', 'Sütlü', 'Türk', 78, 75),
+    t('Trileçe', '🍰', 'Sütlü', 'Latin', 90, 55), t('Supangle', '🍫', 'Sütlü', 'Türk', 85, 92),
+    t('Aşure', '🥣', 'Sütlü', 'Türk', 70, 85), t('Helva', '🟫', 'Hamur', 'Türk', 76, 90),
+    t('Lokum', '🧿', 'Hamur', 'Türk', 78, 88),
+    t('Maraş Dondurması', '🍦', 'Dondurma', 'Türk', 93, 80), t('Gelato', '🍨', 'Dondurma', 'İtalyan', 92, 60),
+    t('Profiterol', '🥯', 'Çikolatalı', 'Fransız', 91, 65), t('Brownie', '🍫', 'Çikolatalı', 'ABD', 90, 55),
+    t('Cheesecake', '🍰', 'Pasta', 'ABD', 92, 60), t('Tiramisu', '🍰', 'Pasta', 'İtalyan', 94, 60),
+    t('Macaron', '🍬', 'Pasta', 'Fransız', 80, 40), t('Crème Brûlée', '🍮', 'Sütlü', 'Fransız', 89, 45),
+    t('Panna Cotta', '🍮', 'Sütlü', 'İtalyan', 85, 40), t('Cupcake', '🧁', 'Pasta', 'ABD', 78, 70),
+    t('Donut', '🍩', 'Hamur', 'ABD', 80, 75), t('Churros', '🥖', 'Hamur', 'Latin', 85, 65),
+    t('Waffle', '🧇', 'Hamur', 'Belçika', 88, 70),
+  ],
+  relations: [
+    r('faction', 'Türk', 'Türk', 'synergy', 3, 'Türk Tatlı Sofrası', 'Bayram sofrasının tatlı sıcaklığı.'),
+    r('faction', 'Fransız', 'Fransız', 'synergy', 3, 'Fransız Pastanesi', 'Zarif ve ince bir sofra.'),
+    r('faction', 'İtalyan', 'İtalyan', 'synergy', 3, 'Dolce Vita', 'İtalyan tatlı keyfi.'),
+    r('faction', 'ABD', 'ABD', 'synergy', 2, 'Amerikan Kafesi', 'Büyük porsiyon, büyük keyif.'),
+    r('group', 'Şerbetli', 'Şerbetli', 'conflict', 3, 'Şerbet Fazlası', 'Üst üste şerbetli tatlı midede ağırlık yapar.'),
+    r('group', 'Sütlü', 'Şerbetli', 'synergy', 2, 'Hafif ve Tatlı', 'Sütlü tatlı şerbetliyi dengeler.'),
+    r('group', 'Dondurma', 'Şerbetli', 'synergy', 3, 'Sıcak Soğuk Aşkı', 'Sıcak şerbetliye soğuk dondurma yakışır.'),
+    r('group', 'Çikolatalı', 'Çikolatalı', 'conflict', 2, 'Çikolata Bombası', 'Fazla çikolata boğar.'),
+    r('card', 'Künefe', 'Maraş Dondurması', 'synergy', 5, 'Künefe ve Dondurma', 'Sıcak peynirli tatlı ile soğuk dondurma, klasik.'),
+    r('card', 'Baklava', 'Maraş Dondurması', 'synergy', 4, 'Fıstıklı Baklava ve Kaymak', 'Antep klasiğinin yanına dondurma.'),
+    r('card', 'Brownie', 'Gelato', 'synergy', 4, 'Sıcak Brownie, Soğuk Gelato', 'Çikolatalı tatlıya dondurma eşlik eder.'),
+    r('card', 'Waffle', 'Gelato', 'synergy', 3, 'Waffle Sundae', 'Çıtır waffle, soğuk dondurma.'),
+    r('card', 'Churros', 'Brownie', 'synergy', 2, 'Çikolata Sosu', 'Churros ve çikolata sosu.'),
+    r('card', 'Baklava', 'Revani', 'conflict', 3, 'Çifte Şerbet', 'İki şerbetli tatlı fazla.'),
+    r('card', 'Tiramisu', 'Cheesecake', 'conflict', 2, 'İkiz Krema', 'İkisi de ağır kremalı.'),
+    r('card', 'Sütlaç', 'Kazandibi', 'synergy', 3, 'Sütlü İkili', 'Tezgâhın vazgeçilmezleri.'),
+    r('card', 'Lokum', 'Helva', 'synergy', 2, 'Çaya Eşlik', 'Küçük tatlı bir mola.'),
+    r('card', 'Profiterol', 'Macaron', 'synergy', 2, 'Fransız Vitrini', 'Pasta vitrininin süsleri.'),
+    r('card', 'Macaron', 'Aşure', 'conflict', 2, 'Zarafet ve Gelenek', 'Çok farklı iki dünya.'),
+  ],
+};

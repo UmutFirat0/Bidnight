@@ -1,0 +1,15 @@
+node_modules/
+.env
+dist/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+server/data/
+client/public/img/
+.idea/
+*.log
+
+
+# Expo (mobil uygulama)
+mobile/.expo/
+mobile/dist/

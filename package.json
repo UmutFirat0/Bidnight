@@ -1,0 +1,22 @@
+{
+  "name": "bidnight",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MBP 221 Final Projesi - Bidnight: 20 TL ile açık artırma usulü kadro kurma oyunu",
+  "scripts": {
+    "kur": "npm install && npm install --prefix server && npm install --prefix client && npm install --prefix mobile",
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "test": "npm test --prefix server && npm test --prefix client",
+    "resimleri-indir": "npm run resimleri-indir --prefix server",
+    "mobil": "npm start --prefix mobile",
+    "mobil:tsc": "npm run tsc --prefix mobile",
+    "mobil:hepsi": "concurrently -k -n API,WEB,EXPO -c cyan,green,magenta \"npm run dev --prefix server\" \"npm run dev --prefix client\" \"npm run android --prefix mobile\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "author": "Umut Fırat (20242425021)"
+}

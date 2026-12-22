@@ -1,0 +1,55 @@
+import { card as c, rel as r, type SeedDeck } from './types.ts';
+
+// Resim yok: bayrak emojisi kullanılır. Puanlar yaklaşık, örnek veridir.
+const m = (name: string, flag: string, continent: string, wc: string, history: number, form: number) =>
+  c(name, flag, null, continent, wc, history, form);
+
+export const milli: SeedDeck = {
+  slug: 'milli-takimlar',
+  category: 'Futbol',
+  name: 'Milli Takımlar',
+  emoji: '🏆',
+  description: 'Dünya Kupası şampiyonlarından sürprizlere milli takımlarla kadro kur. Kıta ve unvan uyumu kazandırır.',
+  imageKind: 'emoji',
+  groupLabel: 'Kıta',
+  factionLabel: 'Dünya Kupası',
+  criteria: ['Tarihî Başarı', 'Güncel Güç'],
+  cards: [
+    m('Brezilya', '🇧🇷', 'Güney Amerika', 'Şampiyon', 99, 85), m('Arjantin', '🇦🇷', 'Güney Amerika', 'Şampiyon', 95, 96),
+    m('Uruguay', '🇺🇾', 'Güney Amerika', 'Şampiyon', 80, 78), m('Kolombiya', '🇨🇴', 'Güney Amerika', 'Katılımcı', 50, 80),
+    m('Fransa', '🇫🇷', 'Avrupa', 'Şampiyon', 90, 96), m('Almanya', '🇩🇪', 'Avrupa', 'Şampiyon', 97, 82),
+    m('İtalya', '🇮🇹', 'Avrupa', 'Şampiyon', 96, 78), m('İspanya', '🇪🇸', 'Avrupa', 'Şampiyon', 85, 94),
+    m('İngiltere', '🏴', 'Avrupa', 'Şampiyon', 82, 92),
+    m('Hollanda', '🇳🇱', 'Avrupa', 'Finalist', 82, 84), m('Hırvatistan', '🇭🇷', 'Avrupa', 'Finalist', 65, 82),
+    m('Macaristan', '🇭🇺', 'Avrupa', 'Finalist', 70, 62), m('İsveç', '🇸🇪', 'Avrupa', 'Finalist', 55, 66),
+    m('Türkiye', '🇹🇷', 'Avrupa', 'Yarı Finalist', 62, 80), m('Belçika', '🇧🇪', 'Avrupa', 'Yarı Finalist', 62, 80),
+    m('Portekiz', '🇵🇹', 'Avrupa', 'Yarı Finalist', 70, 90), m('Polonya', '🇵🇱', 'Avrupa', 'Yarı Finalist', 58, 66),
+    m('İsviçre', '🇨🇭', 'Avrupa', 'Katılımcı', 50, 76), m('Danimarka', '🇩🇰', 'Avrupa', 'Katılımcı', 55, 74),
+    m('Fas', '🇲🇦', 'Afrika', 'Yarı Finalist', 50, 82), m('Senegal', '🇸🇳', 'Afrika', 'Katılımcı', 45, 74),
+    m('Nijerya', '🇳🇬', 'Afrika', 'Katılımcı', 48, 70), m('Kamerun', '🇨🇲', 'Afrika', 'Katılımcı', 45, 62),
+    m('Gana', '🇬🇭', 'Afrika', 'Katılımcı', 42, 62), m('Mısır', '🇪🇬', 'Afrika', 'Katılımcı', 45, 66),
+    m('Güney Kore', '🇰🇷', 'Asya', 'Yarı Finalist', 55, 76), m('Japonya', '🇯🇵', 'Asya', 'Katılımcı', 55, 82),
+    m('İran', '🇮🇷', 'Asya', 'Katılımcı', 42, 66), m('Avustralya', '🇦🇺', 'Asya', 'Katılımcı', 40, 66),
+    m('ABD', '🇺🇸', 'Kuzey Amerika', 'Yarı Finalist', 50, 76), m('Meksika', '🇲🇽', 'Kuzey Amerika', 'Katılımcı', 62, 74),
+  ],
+  relations: [
+    r('faction', 'Şampiyon', 'Şampiyon', 'synergy', 4, 'Yıldızlar Geçidi', 'Kupayı kaldırmış takımlar bir arada.'),
+    r('faction', 'Katılımcı', 'Katılımcı', 'conflict', 2, 'Hayalperestler', 'Hepsi sürpriz bekliyor, kimse kupa getirmiyor.'),
+    r('faction', 'Yarı Finalist', 'Yarı Finalist', 'synergy', 2, 'Son Dörtteki Cesaret', 'Büyüklerle yarışmış takımlar.'),
+    r('group', 'Afrika', 'Afrika', 'synergy', 3, 'Aslanlar ve Kartallar', 'Afrika futbolunun enerjisi.'),
+    r('group', 'Asya', 'Asya', 'synergy', 2, 'Doğunun Disiplini', 'Çalışkan ve taktiksel.'),
+    r('group', 'Güney Amerika', 'Güney Amerika', 'synergy', 3, 'Copa América', 'Samba ve tango aynı kampta.'),
+    r('group', 'Güney Amerika', 'Avrupa', 'conflict', 2, 'Okyanus Aşırı Rekabet', 'Yüzyıllık kıtalar arası kapışma.'),
+    r('card', 'Brezilya', 'Arjantin', 'conflict', 4, 'Güney Amerika Klasiği', 'Futbolun en büyük rekabetlerinden biri.'),
+    r('card', 'İngiltere', 'Almanya', 'conflict', 3, 'Wembley’nin Hatırası', 'Tarihî rekabet.'),
+    r('card', 'Hollanda', 'Almanya', 'conflict', 3, 'Komşu Derbisi', 'Sahada sert bir rekabet.'),
+    r('card', 'İtalya', 'Fransa', 'conflict', 2, 'Berlin Finali', 'Unutulmayan bir final.'),
+    r('card', 'Türkiye', 'Güney Kore', 'synergy', 4, '2002 Dostluğu', 'Üçüncülük maçı sonrası kurulan kardeşlik.'),
+    r('card', 'Portekiz', 'Brezilya', 'synergy', 3, 'Ortak Dil', 'Portekizce konuşan iki futbol ülkesi.'),
+    r('card', 'İspanya', 'Meksika', 'synergy', 2, 'Ortak Dil', 'İspanyolca köprüsü.'),
+    r('card', 'Meksika', 'ABD', 'conflict', 3, 'CONCACAF Derbisi', 'Kuzey Amerika’nın tatlı rekabeti.'),
+    r('card', 'Fransa', 'Fas', 'synergy', 2, 'Tarihî Bağlar', 'Aynı sahada uzun hikâye.'),
+    r('card', 'Hırvatistan', 'Arjantin', 'synergy', 2, 'Modrić ve Messi', 'İki büyük yıldızın vitrinine ev sahipliği.'),
+    r('card', 'Japonya', 'Güney Kore', 'conflict', 2, 'Doğu Asya Derbisi', 'Kıta içi rekabet.'),
+  ],
+};
